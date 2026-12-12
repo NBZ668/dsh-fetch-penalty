@@ -1,0 +1,13 @@
+- insert:
+    - id: fetch-penalty
+      name: '@nbzr66/dsh-fetch-penalty'
+      config:
+        enabled: true
+        # 只拦这些域名，逗号分隔；换成你自己的 provider
+        hosts: 'maas.qianwenaiapi.com, api.deepseek.com, dashscope.aliyuncs.com, dashscope-intl.aliyuncs.com'
+        # 压重复退化最直接的那个旋钮；0.25 温和，0.5 以上会压坏正常重复
+        frequencyPenalty: 0.25
+        # 催「说新话」用的，写代码时反而伤，默认关
+        presencePenalty: 0
+        # 只改 /chat/completions；responses 那套接口不认这两个字段
+        onlyChatCompletions: true
